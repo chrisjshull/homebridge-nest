@@ -101,10 +101,10 @@ The values of `"issueToken"` and `"cookies"` are specific to your Google Account
 6. Click 'Sign in with Google'. Log into your account.
 7. One network call (beginning with `iframerpc`) will appear in the Dev Tools window. Click on it.
 8. In the Headers tab, under General, copy the entire `Request URL` (beginning with `https://accounts.google.com`). This is your `"issueToken"` in `config.json`.
-9. In the 'Filter' box, enter `oauth2/iframe`
-10. Several network calls will appear in the Dev Tools window. Click on the last `iframe` call.
+9. In the same Incognito window, open a **new tab** and go directly to `https://accounts.google.com/o/oauth2/iframe` (the page will be blank - that's expected). Opening it in its own tab matters: the `iframe` call made from inside `home.nest.com` only carries Google's third-party cookies, which are not enough (see the note below).
+10. In the Dev Tools 'Network' tab for this new tab, click on the `iframe` call.
 11. In the Headers tab, under Request Headers, copy the entire `cookie` (**include the whole string which is several lines long and has many field/value pairs** - do not include the `cookie:` name). This is your `"cookies"` in `config.json`.
-12. Do not log out of `home.nest.com`, as this will invalidate your credentials. Just close the browser tab.
+12. Do not log out of `home.nest.com` or Google, as this will invalidate your credentials. Just close the browser window.
 
 ### Safari
 
@@ -123,6 +123,10 @@ The values of `"issueToken"` and `"cookies"` are specific to your Google Account
 <img width="762" alt="Screenshot 2024-10-30 at 09 22 15" src="https://github.com/user-attachments/assets/c802201b-463c-4e78-9fa9-f2ed4f60fffe">
 
 11. Do not log out of `home.nest.com`, as this will invalidate your credentials. Just close the browser tab.
+
+### Checking your cookies
+
+Before saving, check that your `"cookies"` string contains `SID=`, `HSID=`, `SSID=`, `APISID=` and `SAPISID=`. If it only contains cookies such as `NID`, `__Host-3PLSID` and `__Secure-3P...`, you have copied the third-party cookies from the `iframe` call embedded in `home.nest.com`, and the plug-in will fail with `Access token acquisition via googleAuth failed (code USER_LOGGED_OUT)`. Open `https://accounts.google.com/o/oauth2/iframe` in its own tab in the same private window (as in the Chrome steps above) and copy the `cookie` header from that request instead.
 
 # HomeKit Accessory Types
 
