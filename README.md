@@ -109,6 +109,8 @@ rolling back, and capture fresh credentials if the configured ones have expired.
 
 The values of `"issueToken"` and `"cookies"` are specific to your Google Account. To get them, follow these steps (only needs to be done once, as long as you stay logged into your Google Account).
 
+> **Note on Chrome and Edge (DBSC):** Chrome and Edge bind Google sign-in sessions to the host hardware key via Device Bound Session Credentials (DBSC), which adds `__Secure-3PSIDTS` / `__Secure-1PSIDTS` cookies that cannot be refreshed outside the browser. Captures containing those cookies typically fail with `USER_LOGGED_OUT` within 1-2 hours even with cookie rotation enabled. Prefer capturing from a **Safari Private Window** or **Firefox Private Window** and closing the window without signing out.
+
 ### Chrome
 
 1. Open a Chrome browser tab in Incognito Mode (or clear your cache).
